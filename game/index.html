@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Circuit</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Sunset Circuit: a top-down racing game. Steer with arrow keys or WASD."></canvas>
+  <div id="hud" class="hidden">
+    <div class="hud-box" id="hud-lap"><span class="hud-label">LAP</span><span id="lap-value" class="hud-value">1/3</span></div>
+    <div class="hud-box" id="hud-speed"><span class="hud-label">SPEED</span><span id="speed-value" class="hud-value">0</span><span class="hud-unit">km/h</span></div>
+    <div class="hud-box" id="hud-time"><span class="hud-label">LAP TIME</span><span id="time-value" class="hud-value">0:00.0</span></div>
+    <div class="hud-box" id="hud-best"><span class="hud-label">BEST LAP</span><span id="best-value" class="hud-value">--:--.-</span></div>
+    <div class="hud-box" id="hud-pos"><span class="hud-label">POSITION</span><span id="pos-value" class="hud-value">4th</span></div>
+    <button id="mute-button" type="button" title="Mute (M)">SOUND ON</button>
+  </div>
+  <div id="banner" class="hidden"></div>
+  <div id="title-screen" class="overlay">
+    <h1>SUNSET CIRCUIT</h1>
+    <p class="tagline">Three laps around the coast road. Beat the field, mind the grass.</p>
+    <div class="controls">
+      <p><strong>Steer</strong> Arrow keys or WASD</p>
+      <p><strong>Boost pads</strong> Orange chevrons launch you forward</p>
+      <p><strong>Grass</strong> Slows you down. Walls scrape you back.</p>
+      <p><strong>Keys</strong> Enter start &nbsp; R restart &nbsp; M mute &nbsp; P pause</p>
+    </div>
+    <button id="start-button" type="button">START RACE</button>
+    <p class="drivers">Your rivals: Vega in teal, Kofi in violet, Mara in amber. You drive the red comet.</p>
+  </div>
+  <div id="finish-screen" class="overlay hidden">
+    <h1 id="finish-title">RACE COMPLETE</h1>
+    <p id="finish-place" class="tagline"></p>
+    <div class="results">
+      <p>Total time <strong id="total-time">0:00.0</strong></p>
+      <p>Best lap <strong id="finish-best">--:--.-</strong></p>
+      <p>Top speed <strong id="finish-top">0 km/h</strong></p>
+    </div>
+    <button id="restart-button" type="button">RACE AGAIN</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
